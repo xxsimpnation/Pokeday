@@ -5,7 +5,7 @@ import SwiftUI
 struct PokemonListResponse: Decodable {
     let results: [Pokemon]
 }
-
+ 
 struct Pokemon: Decodable, Identifiable {
     let name: String
     let url: String
@@ -114,6 +114,7 @@ struct PokemonDetailView: View {
 
     var body: some View {
         VStack(spacing: 16) {
+            //image view
             if let pokemon = vm.pokemon {
                 AsyncImage(url: URL(string: pokemon.sprites.frontDefault ?? "")) { image in
                     image
@@ -124,10 +125,12 @@ struct PokemonDetailView: View {
                 }
                 .frame(width: 150, height: 150)
 
+                // name
                 Text(pokemon.name.capitalized)
                     .font(.largeTitle)
                     .fontWeight(.bold)
 
+                //height and weight
                 HStack(spacing: 20) {
                     Text("Height: \(pokemon.height)")
                     Text("Weight: \(pokemon.weight)")
